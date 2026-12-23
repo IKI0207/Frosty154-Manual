@@ -1,11 +1,30 @@
 # Frosty154 Manual
 
 **Snow and windshield frost for the TCPlanes Tu-154M in Microsoft Flight Simulator 2024**  
-Version 1.5.2 · Windows x64 · Source distribution
+Version 1.5.3 · Windows x64 · Source distribution
 
 [Download ZIP](https://github.com/IKI0207/Frosty154-Manual/archive/refs/heads/main.zip) or choose **Code → Download ZIP**.
 
 This edition includes readable Python source, EFB JavaScript and texture assets. It ships without a Windows installer, bundled interpreter or compiled application. Building the packages runs local Python code. Review the scripts first. No administrator rights, pip packages or internet connection are required for the build.
+
+## New in 1.5.3
+
+Choose either the manual workflow below or the optional graphical manager. Both build the same visual effects. Do not install duplicate copies.
+
+**How the model is handled:** Frosty154 reads the installed native glTF, binary geometry and behavior XML. It builds modified copies in a separate simulator package, plus an EFB package. When enabled, the new model definitions override the corresponding originals in the simulator. Original files on disk are left intact. Other add-ons overriding the same model paths may conflict. Rebuild after changing the aircraft version.
+
+### Optional graphical manager from source
+
+With 64-bit Python and Tkinter installed, extract the ZIP outside Community and your library. Open Terminal in the extracted folder and run:
+
+~~~powershell
+py -3 Frosty154.py
+~~~
+
+1. **Aircraft source** reads the original native aircraft folder, a library containing it, or Community. The manager checks the manifest and model files. A custom folder does not have to be named Community.
+2. **Destination** accepts an existing folder on a different drive. Choose Community for direct installation or the physical library folder for Addons Linker. An empty folder works as a destination only. Its parent must also be writable.
+3. Close MSFS. Disable existing Frosty154 links. Click **Install** and confirm the physical path. For Linker, enable both generated packages and the aircraft after the build. Use the same physical destination for **Uninstall**. The manager refuses to replace linked Frosty154 entries, incomplete pairs or unrecognized packages.
+4. Existing recognized pairs from versions 1.5.1 through 1.5.3 are moved to a dated recovery folder beside the destination. Keep backups disabled. Folder preferences are stored locally under %LOCALAPPDATA%/IKI_SIMOPS/Frosty154.
 
 ## What you get
 
@@ -22,7 +41,7 @@ Visual effects only. The builder generates two separate Community packages using
 - Allow at least 1 GB free for the build and additional space for the installed copy. Close MSFS.
 - If you already use the MSI edition, remove its simulator packages with **Uninstall** in the Frosty154 manager first. Do not combine editions.
 
-## Build locally
+## Manual build without the manager
 
 1. Extract the entire ZIP to a writable folder **outside Community**. Do not run from inside the archive.
 2. Open the folder containing **build.py**. Right-click an empty area and choose **Open in Terminal**.
@@ -41,7 +60,7 @@ Use the aircraft folder in your add-on library as input. The input folder may ha
 
 Copy both output folders into your add-on library, enable them and the base aircraft in Linker, and verify that all three appear in Community. To uninstall, disable both Frosty154 links and move the two generated folders out of the library. Do not also install direct copies.
 
-The required **0.10.0** is the package_version in the aircraft manifest.json. RC numbers label releases separately. A matching version is necessary but does not guarantee identical model geometry. RC43 has not been independently verified. Rebuild after a compatible aircraft update. Do not edit the base manifest to bypass the check.
+The required **0.10.0** is the package_version in the aircraft manifest.json. RC numbers label releases separately. A matching version is necessary but does not guarantee identical model geometry. [RC-43](https://github.com/tcplanes/Tu154M-fs/releases/tag/RC-43-MSFS) is an upstream release label. Compatibility with that specific archive and live Addons Linker operation have not been independently verified. Rebuild after a compatible aircraft update. Do not edit the base manifest to bypass the check.
 
 ## Direct installation without Linker
 
