@@ -1,4 +1,4 @@
-"""Frosty154 1.5.3. Local, reversible setup for MSFS 2024 on Windows."""
+"""Frosty154 1.5.5. Local, reversible setup for MSFS 2024 on Windows."""
 import sys
 sys.dont_write_bytecode = True
 from pathlib import Path
@@ -19,7 +19,7 @@ def validate(folder, name):
         plain(item)
     meta = json.loads((folder/'manifest.json').read_bytes())
     if (meta.get('creator')!='IKI_SIMOPS' or meta.get('title')!=TITLES[name]
-        or meta.get('package_version') not in ('1.5.1','1.5.2','1.5.3')):
+        or meta.get('package_version') not in ('1.5.1','1.5.2','1.5.3','1.5.4','1.5.5')):
         raise ValueError('Unrecognized package. Nothing moved: '+str(folder))
     files={p.relative_to(folder).as_posix():p.stat().st_size for p in folder.rglob('*') if p.is_file() and p!=folder/'layout.json'}
     listed={item['path']:item['size'] for item in json.loads((folder/'layout.json').read_bytes())['content']}
@@ -78,7 +78,7 @@ def run(source, install, progress=print, destination=None):
         raise RuntimeError('Operation interrupted. Check '+str(work)) from exc
     if install:new.rmdir()
     if not existing:work.rmdir()
-    return ('Installed 1.5.3.' if install else 'Uninstalled.')+('\nPrevious files saved outside Community:\n'+str(old) if existing else '')
+    return ('Installed 1.5.5.' if install else 'Uninstalled.')+('\nPrevious files saved outside Community:\n'+str(old) if existing else '')
 
 
 import re
@@ -110,7 +110,7 @@ def ui():
     import tkinter as tk
     from tkinter import filedialog,messagebox
     w=tk.Tk()
-    w.title('Frosty154  |  1.5.3')
+    w.title('Frosty154  |  1.5.5')
     icon=Path(__file__).with_suffix('.ico')
     if icon.exists():w.iconbitmap(str(icon))
     bg='#091827'; mint='#78ead7'; dim='#b3cede'
@@ -119,7 +119,7 @@ def ui():
         obj=tk.Label(w,text=t,font=('Segoe UI',size),fg=color,bg=bg,anchor='w',justify='left',wraplength=705)
         obj.pack(fill='x',padx=30,pady=4)
         return obj
-    label('FROSTY154     /     TU-154M                                    1.5.3',19,mint)
+    label('FROSTY154     /     TU-154M                                    1.5.5',19,mint)
     label('MSFS 2024    /    Close the simulator before installing or removing effects.')
     config=Path(os.environ['LOCALAPPDATA'])/'IKI_SIMOPS'/'Frosty154'/'folders.json'
     try:

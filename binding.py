@@ -170,7 +170,13 @@ def patch(source,bindings,inside,ice_nodes):
         text,n=re.subn(pat,lambda m:m[1]+'0'+m[2],text)
         if n!=15 or 'T154X_sim_custom_t154gnd_snow_fuse' in text:
             raise ValueError('Unrecognized original Tu-154M snow logic')
-    text=text.replace('_TU154M_2024_', '_FL7_TU154M_2024_')
+    # Only redirect models built by Frosty154. Keep native lower cabin LODs.
+    def redirect(match):
+        name=match[2]
+        if inside and not name.lower().startswith('x0_'):
+            return match[0]
+        return match[1]+name[:2].lower()+'_FL7_TU154M_2024_'+('interior' if inside else 'ext')+'.gltf'
+    text=re.sub(r"""(\bModelFile\s*=\s*["'])(x[0-6]_TU154M_2024_(?:interior|ext)\.gltf)(?=["'])""",redirect,text,flags=re.I)
     prefix='INT' if inside else 'EXT'
     parts=['<Component ID="FL5_'+prefix+'_WEATHER"><Update Frequency="2">'+escape(CODE)+'</Update></Component>']
     parts.append('<Component ID="F11_'+prefix+'_BLADES"><Update Frequency="60">'+escape(motion())+'</Update></Component>')

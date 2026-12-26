@@ -17,7 +17,7 @@ class SnowView extends sdk.DisplayComponent {
  onAfterRender(){
   this.el=this.box.getOrDefault();if(!this.el)return;
   this.el.innerHTML='<style>#fl5{font:18px Arial,sans-serif;max-width:1100px;margin:auto;color:#f0f8ff}#fl5 section{margin:14px 0;padding:16px;border-radius:14px;background:#102d44}#fl5 .flrow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}#fl5 b{color:#6fe9d9}#fl5 button{flex:1 0 auto;min-height:48px;margin:4px 3px;padding:10px 12px;border:1px solid #386078;border-radius:8px;color:white;background:#1b405b;font:bold 17px Arial;cursor:pointer}#fl5 button.active,#fl5 button:active{background:#75edda;color:#0d2b36}#fl5 button:disabled{opacity:.38}#fl5 .flbar{margin:14px 4px 9px;height:7px;background:#26485d;border-radius:5px}#fl5 .flbar div{height:7px;background:#73dfd9;border-radius:5px}#fl5 .info{font-size:16px;line-height:1.4;color:#b2cadb;margin:9px 0}#fl5 #flmsg{color:#ffcf89}#fl5 h1{font-size:27px;margin:0;letter-spacing:2px}</style>'+
-   '<div id="fl5"><div class="flrow"><h1><img style="width:42px;height:42px;vertical-align:middle;margin-right:12px" src="'+icon+'">FROSTY154</h1><b>TU-154M &nbsp; / &nbsp; 1.5.3</b></div><div id="flwx" class="info"></div><div id="flmsg"></div>'+
+   '<div id="fl5"><div class="flrow"><h1><img style="width:42px;height:42px;vertical-align:middle;margin-right:12px" src="'+icon+'">FROSTY154</h1><b>TU-154M &nbsp; / &nbsp; 1.5.5</b></div><div id="flwx" class="info"></div><div id="flmsg"></div>'+
    '<div class="info" id="flpanes"></div>'+
    row('S','Wing &amp; fuselage snow')+row('G','Window frost')+
    '<div class="flrow">'+button('full','Heavy snow + frost')+button('auto','Follow weather')+'</div>'+
@@ -85,7 +85,7 @@ class Frosty154 {
  constructor(){this.available=sdk.Subject.create(false);this.BootMode=0;this.SuspendMode=0;this.favoriteIndex=-1;this.options={};this.isReady=false}
  get name(){return 'Frosty154'} get internalName(){return 'Frosty154'} get icon(){return icon}
  get compatibleAircraftModels(){return undefined}
- getIsSearchable(){return true} getIsFavoritable(){return true} getVersion(){return '1.5.3'}
+ getIsSearchable(){return true} getIsFavoritable(){return true} getVersion(){return '1.5.5'}
  async _install(p){
   let previous=null,last=0;
   const sync=()=>{try{
